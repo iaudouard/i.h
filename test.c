@@ -37,9 +37,19 @@ test_from_cstr_simple(void) {
   return true;
 }
 
+bool
+test_to_cstr_simple(void) {
+  string8 s = STR8_LIT("hello");
+  char result[64];
+  str8_to_cstr(result, s);
+  ASSERT(!strcmp(result, "hello"), "wrong string");
+  return true;
+}
+
 static const test tests[] = {
   { test_size_simple, "Test Size Simple" },
   { test_from_cstr_simple, "Test str8_from_cstr Simple" },
+  { test_to_cstr_simple, "Test str8_to_cstr Simple" },
 };
 
 int

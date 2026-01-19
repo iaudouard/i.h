@@ -10,3 +10,8 @@ str8_from_cstr(char *cstr) {
   return (string8){ .str = start, .size = i };
 }
 
+void
+str8_to_cstr(char *dest, string8 src) {
+  memcpy(dest, src.str, src.size);
+  dest[src.size] = '\0';
+}
