@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+#include <stdbool.h>
 #include "base.h"
 
 // Macro to create `string8` from a string literal.
@@ -16,3 +17,5 @@ typedef struct {
 
 string8 str8_from_cstr(char * src);
 void str8_to_cstr(char *dest, string8 src);
+
+bool str8_equals(string8 s1, string8 s2);

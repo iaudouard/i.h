@@ -44,10 +44,38 @@ test_to_cstr_simple(void) {
   return true;
 }
 
+bool
+test_equals_is_equal(void) {
+  string8 s1 = STR8_LIT("hello");
+  string8 s2 = STR8_LIT("hello");
+  ASSERT(str8_equals(s1, s2), "should be equal");
+  return true;
+}
+
+bool
+test_equals_not_equal(void) {
+  string8 s1 = STR8_LIT("hello");
+  string8 s2 = STR8_LIT("hello1");
+  ASSERT(!str8_equals(s1, s2), "should not be equal");
+  return true;
+}
+
+bool
+test_equals_from_cstr_is_equal(void) {
+  char *cs = "hello";
+  string8 s1 =  str8_from_cstr(cs);
+  string8 s2 = STR8_LIT("hello");
+  ASSERT(str8_equals(s1, s2), "should be equal");
+  return true;
+}
+
 static const test tests[] = {
   { test_size_simple, "Test Size Simple" },
   { test_from_cstr_simple, "Test str8_from_cstr Simple" },
   { test_to_cstr_simple, "Test str8_to_cstr Simple" },
+  { test_equals_is_equal, "Test str8_equals is Equal" },
+  { test_equals_not_equal, "Test str8_equals not Equal" },
+  { test_equals_from_cstr_is_equal, "Test str8_equals from cstr Equal" },
 };
 
 int
