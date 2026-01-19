@@ -1,4 +1,12 @@
 #include "string.h"
 
-void foo(void) {};
+string8
+str8_from_cstr(char *cstr) {
+  u8 *start = (u8 *)cstr;
+  u8 *end = (u8 *)cstr;
+  u64 i = 0;
+  // deref to check if ptr val is null terminator
+  while (*(end++) && i++ != CSTR_MAXLEN);
+  return (string8){ .str = start, .size = i };
+}
 

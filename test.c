@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdbool.h>
+#include <string.h>
 #include "string.h"
 
 #define ASSERT(cond, msg) do \
@@ -23,14 +24,22 @@ typedef struct {
 
 bool
 test_size_simple(void) {
-  const int SIZE = 5;
-  string8 hello = STR8_LIT("hello");
-  ASSERT(hello.size == SIZE, "size mismatch");
+  string8 hello = STR8_LIT("world");
+  ASSERT(hello.size == 5, "size mismatch");
+  return true;
+}
+
+bool
+test_from_cstr_simple(void) {
+  char *hello = "world";
+  string8 s = str8_from_cstr(hello);
+  ASSERT(s.size == 5, "size mismatch");
   return true;
 }
 
 static const test tests[] = {
   { test_size_simple, "Test Size Simple" },
+  { test_from_cstr_simple, "Test str8_from_cstr Simple" },
 };
 
 int
@@ -38,7 +47,7 @@ main(void) {
 
   int failures = 0;
   for (int i = 0; i < NELEMS(tests); i++) {
-    printf("=== RUNNING '%s' ===\n", tests[i].label);
+    // printf("=== RUNNING '%s' ===\n", tests[i].label);
     if (!tests[i].fn()) {
       failures++;
       printf("=== FAILED '%s' ===\n", tests[i].label);
