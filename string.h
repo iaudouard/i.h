@@ -1,9 +1,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
-
-typedef uint8_t u8;
-typedef uint64_t u64;
+#include "base.h"
 
 // Macro to create `string8` from a string literal.
 // e.g. `string8 s = STR8_LIT("test");`

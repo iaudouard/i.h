@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <string.h>
+#include "base.h"
 #include "string.h"
 
 #define ASSERT(cond, msg) do \
@@ -12,9 +13,6 @@
       return false; \
     } \
   } while(0);
-
-// Macro to get the number of elements in an array.
-#define NELEMS(arr) (sizeof(arr)/sizeof((arr)[0]))
 
 typedef bool (*test_func)(void);
 typedef struct {
@@ -54,7 +52,6 @@ static const test tests[] = {
 
 int
 main(void) {
-
   int failures = 0;
   for (int i = 0; i < NELEMS(tests); i++) {
     // printf("=== RUNNING '%s' ===\n", tests[i].label);
