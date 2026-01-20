@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
-#include "base.h"
+#include "i_base.h"
 
 // Macro to create `string8` from a string literal.
 // e.g. `string8 s = STR8_LIT("test");`

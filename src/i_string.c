@@ -1,4 +1,4 @@
-#include "string.h"
+#include "i_string.h"
 
 string8
 str8_from_cstr(char *cstr) {

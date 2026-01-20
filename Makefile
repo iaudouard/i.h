@@ -1,12 +1,16 @@
 CC = gcc
-CFLAGS = -Wall -g
-DEPS = string.o base.o
+CFLAGS = -Wall -g -Isrc
+DEPS = i_string.o
+SRC_DIR = src
+TEST_DIR = tests
 
-test: test.c $(DEPS)
-	$(CC) $(CFLAGS) -o test string.o test.c
+all: test $(DEPS)
 
-base.o: base.h
-	$(CC) $(CFLAGS) -c -o base.o base.h
+test: $(TEST_DIR)/test.c $(DEPS)
+	$(CC) $(CFLAGS) -o test i_string.o $(TEST_DIR)/test.c
 
-string.o: string.c string.h
-	$(CC) $(CLFAGS) -c -o string.o string.c
+i_string.o: $(SRC_DIR)/i_string.c
+	$(CC) $(CLFAGS) -c -o i_string.o $(SRC_DIR)/i_string.c
+
+clean:
+	rm -rf $(DEPS) test

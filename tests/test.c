@@ -3,8 +3,8 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <string.h>
-#include "base.h"
-#include "string.h"
+#include "i_base.h"
+#include "i_string.h"
 
 #define ASSERT(cond, msg) do \
   { \
